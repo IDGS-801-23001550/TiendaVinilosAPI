@@ -21,7 +21,7 @@ namespace TiendaVinilosAPI.Controllers
         [Route("Viniles")]
         public async Task<IActionResult> Lista() 
         {
-            var listaViniles = await _baseDatos.Productos.ToListAsync();
+            var listaViniles = await _baseDatos.Productos.Include(p => p.IdCategoriaNavigation).ToListAsync();
             return Ok(listaViniles);
         }
 
